@@ -107,25 +107,27 @@ def apply_homography(H, pts):
     return proj[:, :2] / w
 
 
-def _is_valid_homography(H, w=1280, h=720):
-    """Rejects degenerate homographies that flip orientation or explode scale."""
-    if not np.all(np.isfinite(H)) or abs(H[2, 2]) < 1e-8:
+def _is_valid_homography(H, shape=(960, 1280)):
+    if H is None or np.isnan(H).any() or np.isinf(H).any():
         return False
-    corners = np.array([[0, 0], [w, 0], [w, h], [0, h]], dtype=np.float64)
-    wc = apply_homography(H, corners)
-    if not np.all(np.isfinite(wc)):
+    if abs(H[2, 2]) < 1e-8:
         return False
-
-    # Check convexity / positive signed area (no self-intersection or reflection)
-    signed_area = 0.5 * (
-        np.dot(wc[:, 0], np.roll(wc[:, 1], 1)) - np.dot(wc[:, 1], np.roll(wc[:, 0], 1))
-    )
+    H = H / H[2, 2]
+    if abs(H[2, 0]) > 5e-4 or abs(H[2, 1]) > 5e-4:
+        return False
+    h, w = shape[:2]
+    corners = np.array([[0, 0, 1], [w, 0, 1], [w, h, 1], [0, h, 1]], dtype=np.float64).T
+    proj = H @ corners
+    if np.any(proj[2] <= 0.2): 
+        return False
+    pts = (proj[:2] / proj[2]).T
+    area = 0.5 * np.abs(np.dot(pts[:, 0], np.roll(pts[:, 1], 1)) - np.dot(pts[:, 1], np.roll(pts[:, 0], 1)))
     orig_area = float(w * h)
-    # Require positive area and reasonable scale ratio (0.25x ~ 3.5x)
-    if signed_area < 0.25 * orig_area or signed_area > 3.5 * orig_area:
+    if not (0.4 * orig_area < area < 2.5 * orig_area):
+        return False
+    if H[0, 0] < 0.3 or H[1, 1] < 0.3:
         return False
     return True
-
 
 def ransac_homography(
     pts_src,
