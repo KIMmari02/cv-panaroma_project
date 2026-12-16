@@ -1,0 +1,40 @@
+{
+  "E7": {
+    "every_5": {
+      "num_frames": 107,
+      "min_inliers": 0,
+      "mean_inliers": 26.84,
+      "canvas_size": [
+        3000,
+        3000
+      ]
+    },
+    "every_15": {
+      "num_frames": 36,
+      "min_inliers": 0,
+      "mean_inliers": 26.31,
+      "canvas_size": [
+        3000,
+        3000
+      ]
+    },
+    "every_30": {
+      "num_frames": 18,
+      "min_inliers": 11,
+      "mean_inliers": 24.47,
+      "canvas_size": [
+        3000,
+        3000
+      ]
+    },
+    "every_60": {
+      "num_frames": 9,
+      "min_inliers": 13,
+      "mean_inliers": 23.75,
+      "canvas_size": [
+        3000,
+        3000
+      ]
+    }
+  }
+}

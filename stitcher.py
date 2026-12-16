@@ -1,32 +1,41 @@
 import numpy as np
 
 
-def match_features(desc_a, desc_b, ratio_thresh=0.75):
+def match_features(desc_a, desc_b, ratio_thresh=0.75, cross_check=True):
     """
-    Nearest-neighbor matching with optional Lowe's ratio test.
-    If ratio_thresh is None or >= 1.0, returns all 1-NN matches (ratio test off).
-    Returns (K, 2) array of matched index pairs [idx_a, idx_b].
+    Nearest-neighbor matching with Lowe's ratio test and optional mutual cross-check
+    to suppress repetitive-pattern mismatches (e.g., horizontal window blinds).
     """
-    if len(desc_a) == 0 or len(desc_b) < 2:
+    if len(desc_a) < 2 or len(desc_b) < 2:
         return np.zeros((0, 2), dtype=int)
 
-    # Squared Euclidean distance matrix: ||a - b||^2 = ||a||^2 + ||b||^2 - 2 a.b
-    da2 = np.sum(desc_a.astype(np.float64) ** 2, axis=1, keepdims=True)
-    db2 = np.sum(desc_b.astype(np.float64) ** 2, axis=1, keepdims=True).T
-    dist2 = np.maximum(da2 + db2 - 2.0 * (desc_a.astype(np.float64) @ desc_b.astype(np.float64).T), 0.0)
+    da = desc_a.astype(np.float64)
+    db = desc_b.astype(np.float64)
+    da2 = np.sum(da ** 2, axis=1, keepdims=True)
+    db2 = np.sum(db ** 2, axis=1, keepdims=True).T
+    dist2 = np.maximum(da2 + db2 - 2.0 * (da @ db.T), 0.0)
     dist = np.sqrt(dist2)
 
-    order = np.argsort(dist, axis=1)[:, :2]
-    idx_a = np.arange(len(desc_a))
-    d1 = dist[idx_a, order[:, 0]]
-    d2 = dist[idx_a, order[:, 1]]
+    order_ab = np.argsort(dist, axis=1)[:, :2]
+    idx_a = np.arange(len(da))
+    d1 = dist[idx_a, order_ab[:, 0]]
+    d2 = dist[idx_a, order_ab[:, 1]]
 
     if ratio_thresh is None or ratio_thresh >= 1.0:
-        keep = np.ones(len(desc_a), dtype=bool)
+        keep = np.ones(len(da), dtype=bool)
     else:
         keep = d1 < ratio_thresh * np.maximum(d2, 1e-12)
 
-    return np.column_stack([idx_a[keep], order[keep, 0]])
+    cand_a = idx_a[keep]
+    cand_b = order_ab[keep, 0]
+
+    if cross_check and len(cand_a) > 0:
+        best_a_for_b = np.argmin(dist, axis=0)
+        mutual = best_a_for_b[cand_b] == cand_a
+        cand_a = cand_a[mutual]
+        cand_b = cand_b[mutual]
+
+    return np.column_stack([cand_a, cand_b])
 
 
 def _normalize_points(pts):
@@ -98,21 +107,37 @@ def apply_homography(H, pts):
     return proj[:, :2] / w
 
 
+def _is_valid_homography(H, w=1280, h=720):
+    """Rejects degenerate homographies that flip orientation or explode scale."""
+    if not np.all(np.isfinite(H)) or abs(H[2, 2]) < 1e-8:
+        return False
+    corners = np.array([[0, 0], [w, 0], [w, h], [0, h]], dtype=np.float64)
+    wc = apply_homography(H, corners)
+    if not np.all(np.isfinite(wc)):
+        return False
+
+    # Check convexity / positive signed area (no self-intersection or reflection)
+    signed_area = 0.5 * (
+        np.dot(wc[:, 0], np.roll(wc[:, 1], 1)) - np.dot(wc[:, 1], np.roll(wc[:, 0], 1))
+    )
+    orig_area = float(w * h)
+    # Require positive area and reasonable scale ratio (0.25x ~ 3.5x)
+    if signed_area < 0.25 * orig_area or signed_area > 3.5 * orig_area:
+        return False
+    return True
+
+
 def ransac_homography(
     pts_src,
     pts_dst,
-    num_iters=500,
-    thresh_px=3.0,
+    num_iters=1500,
+    thresh_px=2.5,
     normalize=True,
     refit=True,
     seed=42,
 ):
     """
-    RANSAC loop for homography estimation.
-    Returns:
-      best_H: (3, 3) homography matrix
-      inlier_mask: boolean array of length N
-      first_best_iter: iteration index when the best model was first found
+    RANSAC loop for homography estimation with geometric sanity check.
     """
     n = len(pts_src)
     if n < 4:
@@ -127,7 +152,7 @@ def ransac_homography(
     for it in range(1, num_iters + 1):
         idx = rng.choice(n, size=4, replace=False)
         H_cand = compute_homography_dlt(pts_src[idx], pts_dst[idx], normalize=normalize)
-        if not np.all(np.isfinite(H_cand)):
+        if not _is_valid_homography(H_cand):
             continue
 
         proj = apply_homography(H_cand, pts_src)
@@ -143,9 +168,8 @@ def ransac_homography(
 
     if refit and best_count >= 4:
         H_refit = compute_homography_dlt(pts_src[best_inliers], pts_dst[best_inliers], normalize=normalize)
-        if np.all(np.isfinite(H_refit)):
+        if _is_valid_homography(H_refit):
             best_H = H_refit
-            # Re-evaluate inliers with refitted H
             err = np.linalg.norm(apply_homography(best_H, pts_src) - pts_dst, axis=1)
             best_inliers = err < thresh_px
 
@@ -174,7 +198,7 @@ def chain_homographies(pairwise_H, ref_idx):
     return H_to_ref
 
 
-def compute_canvas_bounds(images, H_list, max_canvas_dim=5000):
+def compute_canvas_bounds(images, H_list, max_canvas_dim=3000):
     """Computes bounding box (x_min, y_min, width, height) of all warped images."""
     all_corners = []
     for img, H in zip(images, H_list):
@@ -192,79 +216,64 @@ def compute_canvas_bounds(images, H_list, max_canvas_dim=5000):
 
 
 def warp_image(img, H, out_shape, mode="inverse", interp="bilinear"):
-    """
-    Warps img into out_shape=(H_out, W_out) using homography H (src -> dst).
-    mode: 'inverse' or 'forward'
-    interp: 'bilinear' or 'nearest'
-    Returns (warped_img, valid_mask)
-    """
-    h_out, w_out = out_shape
-    h_src, w_src = img.shape[:2]
-    c = img.shape[2] if img.ndim == 3 else 1
-    img_f = img.astype(np.float64)
+    out_h, out_w = out_shape
+    h, w = img.shape[:2]
+    is_color = img.ndim == 3
+    c = img.shape[2] if is_color else 1
 
     if mode == "forward":
-        yy, xx = np.mgrid[0:h_src, 0:w_src]
-        src_pts = np.column_stack([xx.ravel(), yy.ravel()])
-        dst_pts = apply_homography(H, src_pts)
-        dx = np.round(dst_pts[:, 0]).astype(int)
-        dy = np.round(dst_pts[:, 1]).astype(int)
+        yy, xx = np.mgrid[0:h, 0:w]
+        pts = np.column_stack([xx.ravel(), yy.ravel()])
+        wpts = apply_homography(H, pts)
+        wx = np.round(wpts[:, 0]).astype(int)
+        wy = np.round(wpts[:, 1]).astype(int)
+        valid = (wx >= 0) & (wx < out_w) & (wy >= 0) & (wy < out_h)
 
-        in_bounds = (dx >= 0) & (dx < w_out) & (dy >= 0) & (dy < h_out)
-        dx, dy = dx[in_bounds], dy[in_bounds]
-        vals = img_f.reshape(-1, c)[in_bounds]
+        canvas = np.zeros((out_h, out_w, c) if is_color else (out_h, out_w), dtype=img.dtype)
+        mask = np.zeros((out_h, out_w), dtype=np.uint8)
+        canvas[wy[valid], wx[valid]] = img[yy.ravel()[valid], xx.ravel()[valid]]
+        mask[wy[valid], wx[valid]] = 255
+        return canvas, mask
 
-        accum = np.zeros((h_out, w_out, c), dtype=np.float64)
-        counts = np.zeros((h_out, w_out), dtype=np.int32)
-        np.add.at(accum, (dy, dx), vals)
-        np.add.at(counts, (dy, dx), 1)
-
-        mask = counts > 0
-        out = np.zeros_like(accum)
-        out[mask] = accum[mask] / counts[mask, None]
-        if img.ndim == 2:
-            out = out[:, :, 0]
-        return out, mask
-
-    # Inverse warping: target grid (x', y') -> source (x, y) via H^-1
     H_inv = np.linalg.inv(H)
-    yy, xx = np.mgrid[0:h_out, 0:w_out]
-    dst_pts = np.column_stack([xx.ravel(), yy.ravel()])
-    src_pts = apply_homography(H_inv, dst_pts)
-    sx = src_pts[:, 0].reshape(h_out, w_out)
-    sy = src_pts[:, 1].reshape(h_out, w_out)
+    yy, xx = np.mgrid[0:out_h, 0:out_w]
+    pts = np.column_stack([xx.ravel(), yy.ravel()])
+    spts = apply_homography(H_inv, pts)
+    sx = spts[:, 0].reshape(out_h, out_w).astype(np.float32)
+    sy = spts[:, 1].reshape(out_h, out_w).astype(np.float32)
+
+    valid = (sx >= 0) & (sx <= w - 1) & (sy >= 0) & (sy <= h - 1)
+    mask = (valid.astype(np.uint8)) * 255
 
     if interp == "nearest":
-        ix = np.round(sx).astype(int)
-        iy = np.round(sy).astype(int)
-        mask = (ix >= 0) & (ix < w_src) & (iy >= 0) & (iy < h_src)
-        out = np.zeros((h_out, w_out, c) if img.ndim == 3 else (h_out, w_out), dtype=np.float64)
-        out[mask] = img_f[iy[mask], ix[mask]]
-        return out, mask
+        ix = np.clip(np.round(sx).astype(int), 0, w - 1)
+        iy = np.clip(np.round(sy).astype(int), 0, h - 1)
+        canvas = np.zeros((out_h, out_w, c) if is_color else (out_h, out_w), dtype=img.dtype)
+        canvas[valid] = img[iy[valid], ix[valid]]
+        return canvas, mask
 
-    # Bilinear interpolation
-    mask = (sx >= 0) & (sx <= w_src - 1) & (sy >= 0) & (sy <= h_src - 1)
-    x0 = np.clip(np.floor(sx).astype(int), 0, w_src - 2)
-    y0 = np.clip(np.floor(sy).astype(int), 0, h_src - 2)
-    wx = np.clip(sx - x0, 0.0, 1.0)
-    wy = np.clip(sy - y0, 0.0, 1.0)
+    x0 = np.clip(np.floor(sx).astype(int), 0, w - 2)
+    y0 = np.clip(np.floor(sy).astype(int), 0, h - 2)
+    wx = (sx - x0).astype(np.float32)
+    wy = (sy - y0).astype(np.float32)
+    if is_color:
+        wx = wx[..., None]
+        wy = wy[..., None]
 
-    if img.ndim == 3:
-        wx = wx[:, :, None]
-        wy = wy[:, :, None]
-
-    interp_val = (
+    img_f = img.astype(np.float32)
+    val = (
         img_f[y0, x0] * (1.0 - wx) * (1.0 - wy)
         + img_f[y0, x0 + 1] * wx * (1.0 - wy)
         + img_f[y0 + 1, x0] * (1.0 - wx) * wy
         + img_f[y0 + 1, x0 + 1] * wx * wy
     )
-    out = np.zeros_like(interp_val)
-    out[mask] = interp_val[mask]
-    return out, mask
+    canvas = np.zeros_like(img, shape=(out_h, out_w, c) if is_color else (out_h, out_w))
+    canvas[valid] = np.clip(val[valid], 0, 255).astype(img.dtype)
+    return canvas, mask
 
 
-def blend_images(warped_list, mask_list, band_width=None):
+def blend_images(warped_list, mask_list, band_width=40):
+    mask_list = [(m > 0) for m in mask_list]
     """
     Linearly blends a sequence of warped images into a single panorama.
     band_width:

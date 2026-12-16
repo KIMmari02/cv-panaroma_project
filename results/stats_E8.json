@@ -1,0 +1,30 @@
+{
+  "E8": {
+    "first": {
+      "canvas_size": [
+        1541,
+        1157
+      ],
+      "frame_area_stretch_ratios": [
+        1.0,
+        0.246,
+        0.034,
+        0.054
+      ],
+      "max_stretch_ratio": 1.0
+    },
+    "middle": {
+      "canvas_size": [
+        3000,
+        3000
+      ],
+      "frame_area_stretch_ratios": [
+        0.053,
+        1.618,
+        1.0,
+        4.46
+      ],
+      "max_stretch_ratio": 4.46
+    }
+  }
+}

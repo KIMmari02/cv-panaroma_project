@@ -91,7 +91,7 @@ def detect_harris(gray, sigma=1.5, k=0.04, thresh_rel=0.01, nms_radius=4, max_po
     return np.array(kpts, dtype=np.float64) if kpts else np.zeros((0, 4), dtype=np.float64)
 
 
-def detect_sift(gray, num_octaves=3, s=3, sigma0=1.6, contrast_thresh=0.03, edge_ratio=10.0, max_points=2000):
+def detect_sift(gray, num_octaves=3, s=3, sigma0=1.6, contrast_thresh=0.022, edge_ratio=10.0, max_points=2500):
     """
     SIFT key-point detector using Gaussian scale space, DoG, and 26-neighbor 3D extrema.
     Returns keypoints array of shape (N, 4): [x, y, effective_sigma, octave]

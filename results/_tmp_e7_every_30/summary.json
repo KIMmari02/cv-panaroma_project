@@ -1,0 +1,154 @@
+{
+  "video": "set1.mp4",
+  "set": 1,
+  "fps": 30.0,
+  "frames": 531,
+  "resolution": [
+    1920,
+    1440
+  ],
+  "hfov_deg_assumed": 70.0,
+  "sweep_deg_estimate": 54.5,
+  "pan_speed_deg_per_s": {
+    "median": 3.16,
+    "p90": 4.15,
+    "max": 4.9
+  },
+  "sharpness_median": 2651.2,
+  "sharp_frames": 531,
+  "selection": {
+    "mode": "every 30",
+    "chosen_src_frames": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330,
+      360,
+      390,
+      420,
+      450,
+      480,
+      510
+    ]
+  },
+  "long_side": 1280,
+  "saved": [
+    {
+      "file": "frame_000.jpg",
+      "src_frame": 0,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_001.jpg",
+      "src_frame": 30,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_002.jpg",
+      "src_frame": 60,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_003.jpg",
+      "src_frame": 90,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_004.jpg",
+      "src_frame": 120,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_005.jpg",
+      "src_frame": 150,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_006.jpg",
+      "src_frame": 180,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_007.jpg",
+      "src_frame": 210,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_008.jpg",
+      "src_frame": 240,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_009.jpg",
+      "src_frame": 270,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_010.jpg",
+      "src_frame": 300,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_011.jpg",
+      "src_frame": 330,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_012.jpg",
+      "src_frame": 360,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_013.jpg",
+      "src_frame": 390,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_014.jpg",
+      "src_frame": 420,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_015.jpg",
+      "src_frame": 450,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_016.jpg",
+      "src_frame": 480,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_017.jpg",
+      "src_frame": 510,
+      "width": 1280,
+      "height": 960
+    }
+  ],
+  "warnings": []
+}

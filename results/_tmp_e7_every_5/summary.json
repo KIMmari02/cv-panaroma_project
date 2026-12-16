@@ -1,0 +1,777 @@
+{
+  "video": "set1.mp4",
+  "set": 1,
+  "fps": 30.0,
+  "frames": 531,
+  "resolution": [
+    1920,
+    1440
+  ],
+  "hfov_deg_assumed": 70.0,
+  "sweep_deg_estimate": 54.5,
+  "pan_speed_deg_per_s": {
+    "median": 3.16,
+    "p90": 4.15,
+    "max": 4.9
+  },
+  "sharpness_median": 2651.2,
+  "sharp_frames": 531,
+  "selection": {
+    "mode": "every 5",
+    "chosen_src_frames": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145,
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195,
+      200,
+      205,
+      210,
+      215,
+      220,
+      225,
+      230,
+      235,
+      240,
+      245,
+      250,
+      255,
+      260,
+      265,
+      270,
+      275,
+      280,
+      285,
+      290,
+      295,
+      300,
+      305,
+      310,
+      315,
+      320,
+      325,
+      330,
+      335,
+      340,
+      345,
+      350,
+      355,
+      360,
+      365,
+      370,
+      375,
+      380,
+      385,
+      390,
+      395,
+      400,
+      405,
+      410,
+      415,
+      420,
+      425,
+      430,
+      435,
+      440,
+      445,
+      450,
+      455,
+      460,
+      465,
+      470,
+      475,
+      480,
+      485,
+      490,
+      495,
+      500,
+      505,
+      510,
+      515,
+      520,
+      525,
+      530
+    ]
+  },
+  "long_side": 1280,
+  "saved": [
+    {
+      "file": "frame_000.jpg",
+      "src_frame": 0,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_001.jpg",
+      "src_frame": 5,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_002.jpg",
+      "src_frame": 10,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_003.jpg",
+      "src_frame": 15,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_004.jpg",
+      "src_frame": 20,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_005.jpg",
+      "src_frame": 25,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_006.jpg",
+      "src_frame": 30,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_007.jpg",
+      "src_frame": 35,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_008.jpg",
+      "src_frame": 40,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_009.jpg",
+      "src_frame": 45,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_010.jpg",
+      "src_frame": 50,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_011.jpg",
+      "src_frame": 55,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_012.jpg",
+      "src_frame": 60,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_013.jpg",
+      "src_frame": 65,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_014.jpg",
+      "src_frame": 70,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_015.jpg",
+      "src_frame": 75,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_016.jpg",
+      "src_frame": 80,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_017.jpg",
+      "src_frame": 85,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_018.jpg",
+      "src_frame": 90,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_019.jpg",
+      "src_frame": 95,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_020.jpg",
+      "src_frame": 100,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_021.jpg",
+      "src_frame": 105,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_022.jpg",
+      "src_frame": 110,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_023.jpg",
+      "src_frame": 115,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_024.jpg",
+      "src_frame": 120,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_025.jpg",
+      "src_frame": 125,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_026.jpg",
+      "src_frame": 130,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_027.jpg",
+      "src_frame": 135,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_028.jpg",
+      "src_frame": 140,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_029.jpg",
+      "src_frame": 145,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_030.jpg",
+      "src_frame": 150,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_031.jpg",
+      "src_frame": 155,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_032.jpg",
+      "src_frame": 160,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_033.jpg",
+      "src_frame": 165,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_034.jpg",
+      "src_frame": 170,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_035.jpg",
+      "src_frame": 175,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_036.jpg",
+      "src_frame": 180,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_037.jpg",
+      "src_frame": 185,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_038.jpg",
+      "src_frame": 190,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_039.jpg",
+      "src_frame": 195,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_040.jpg",
+      "src_frame": 200,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_041.jpg",
+      "src_frame": 205,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_042.jpg",
+      "src_frame": 210,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_043.jpg",
+      "src_frame": 215,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_044.jpg",
+      "src_frame": 220,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_045.jpg",
+      "src_frame": 225,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_046.jpg",
+      "src_frame": 230,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_047.jpg",
+      "src_frame": 235,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_048.jpg",
+      "src_frame": 240,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_049.jpg",
+      "src_frame": 245,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_050.jpg",
+      "src_frame": 250,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_051.jpg",
+      "src_frame": 255,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_052.jpg",
+      "src_frame": 260,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_053.jpg",
+      "src_frame": 265,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_054.jpg",
+      "src_frame": 270,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_055.jpg",
+      "src_frame": 275,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_056.jpg",
+      "src_frame": 280,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_057.jpg",
+      "src_frame": 285,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_058.jpg",
+      "src_frame": 290,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_059.jpg",
+      "src_frame": 295,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_060.jpg",
+      "src_frame": 300,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_061.jpg",
+      "src_frame": 305,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_062.jpg",
+      "src_frame": 310,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_063.jpg",
+      "src_frame": 315,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_064.jpg",
+      "src_frame": 320,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_065.jpg",
+      "src_frame": 325,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_066.jpg",
+      "src_frame": 330,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_067.jpg",
+      "src_frame": 335,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_068.jpg",
+      "src_frame": 340,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_069.jpg",
+      "src_frame": 345,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_070.jpg",
+      "src_frame": 350,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_071.jpg",
+      "src_frame": 355,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_072.jpg",
+      "src_frame": 360,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_073.jpg",
+      "src_frame": 365,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_074.jpg",
+      "src_frame": 370,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_075.jpg",
+      "src_frame": 375,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_076.jpg",
+      "src_frame": 380,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_077.jpg",
+      "src_frame": 385,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_078.jpg",
+      "src_frame": 390,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_079.jpg",
+      "src_frame": 395,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_080.jpg",
+      "src_frame": 400,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_081.jpg",
+      "src_frame": 405,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_082.jpg",
+      "src_frame": 410,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_083.jpg",
+      "src_frame": 415,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_084.jpg",
+      "src_frame": 420,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_085.jpg",
+      "src_frame": 425,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_086.jpg",
+      "src_frame": 430,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_087.jpg",
+      "src_frame": 435,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_088.jpg",
+      "src_frame": 440,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_089.jpg",
+      "src_frame": 445,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_090.jpg",
+      "src_frame": 450,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_091.jpg",
+      "src_frame": 455,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_092.jpg",
+      "src_frame": 460,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_093.jpg",
+      "src_frame": 465,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_094.jpg",
+      "src_frame": 470,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_095.jpg",
+      "src_frame": 475,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_096.jpg",
+      "src_frame": 480,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_097.jpg",
+      "src_frame": 485,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_098.jpg",
+      "src_frame": 490,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_099.jpg",
+      "src_frame": 495,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_100.jpg",
+      "src_frame": 500,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_101.jpg",
+      "src_frame": 505,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_102.jpg",
+      "src_frame": 510,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_103.jpg",
+      "src_frame": 515,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_104.jpg",
+      "src_frame": 520,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_105.jpg",
+      "src_frame": 525,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_106.jpg",
+      "src_frame": 530,
+      "width": 1280,
+      "height": 960
+    }
+  ],
+  "warnings": []
+}

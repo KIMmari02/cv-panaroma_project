@@ -1,0 +1,91 @@
+{
+  "video": "set1.mp4",
+  "set": 1,
+  "fps": 30.0,
+  "frames": 531,
+  "resolution": [
+    1920,
+    1440
+  ],
+  "hfov_deg_assumed": 70.0,
+  "sweep_deg_estimate": 54.5,
+  "pan_speed_deg_per_s": {
+    "median": 3.16,
+    "p90": 4.15,
+    "max": 4.9
+  },
+  "sharpness_median": 2651.2,
+  "sharp_frames": 531,
+  "selection": {
+    "mode": "every 60",
+    "chosen_src_frames": [
+      0,
+      60,
+      120,
+      180,
+      240,
+      300,
+      360,
+      420,
+      480
+    ]
+  },
+  "long_side": 1280,
+  "saved": [
+    {
+      "file": "frame_000.jpg",
+      "src_frame": 0,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_001.jpg",
+      "src_frame": 60,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_002.jpg",
+      "src_frame": 120,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_003.jpg",
+      "src_frame": 180,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_004.jpg",
+      "src_frame": 240,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_005.jpg",
+      "src_frame": 300,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_006.jpg",
+      "src_frame": 360,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_007.jpg",
+      "src_frame": 420,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "frame_008.jpg",
+      "src_frame": 480,
+      "width": 1280,
+      "height": 960
+    }
+  ],
+  "warnings": []
+}
