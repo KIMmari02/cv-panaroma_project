@@ -1,0 +1,13 @@
+{
+  "E5": {
+    "forward_nearest": {
+      "interior_holes_px": 1142811
+    },
+    "inverse_nearest": {
+      "interior_holes_px": 122
+    },
+    "inverse_bilinear": {
+      "interior_holes_px": 122
+    }
+  }
+}

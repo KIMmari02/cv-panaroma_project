@@ -1,0 +1,19 @@
+{
+  "E6": {
+    "0px": {
+      "saved_figure": "E6_blend_0px.jpg"
+    },
+    "10px": {
+      "saved_figure": "E6_blend_10px.jpg"
+    },
+    "50px": {
+      "saved_figure": "E6_blend_50px.jpg"
+    },
+    "200px": {
+      "saved_figure": "E6_blend_200px.jpg"
+    },
+    "full_overlap": {
+      "saved_figure": "E6_blend_full_overlap.jpg"
+    }
+  }
+}

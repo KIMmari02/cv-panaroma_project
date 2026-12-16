@@ -1,0 +1,64 @@
+{
+  "E1a": {
+    "harris": {
+      "adj_1.0x": {
+        "kpts_a": 1500,
+        "kpts_b": 1500,
+        "matches": 370,
+        "correct": 119,
+        "precision": 0.3216
+      },
+      "scale_1.5x": {
+        "kpts_a": 1500,
+        "kpts_b": 1403,
+        "matches": 30,
+        "correct": 23,
+        "precision": 0.7667
+      },
+      "scale_2.0x": {
+        "kpts_a": 1500,
+        "kpts_b": 852,
+        "matches": 13,
+        "correct": 2,
+        "precision": 0.1538
+      },
+      "scale_3.0x": {
+        "kpts_a": 1500,
+        "kpts_b": 513,
+        "matches": 10,
+        "correct": 0,
+        "precision": 0.0
+      }
+    },
+    "sift": {
+      "adj_1.0x": {
+        "kpts_a": 1659,
+        "kpts_b": 2253,
+        "matches": 420,
+        "correct": 161,
+        "precision": 0.3833
+      },
+      "scale_1.5x": {
+        "kpts_a": 1659,
+        "kpts_b": 934,
+        "matches": 596,
+        "correct": 588,
+        "precision": 0.9866
+      },
+      "scale_2.0x": {
+        "kpts_a": 1659,
+        "kpts_b": 550,
+        "matches": 352,
+        "correct": 348,
+        "precision": 0.9886
+      },
+      "scale_3.0x": {
+        "kpts_a": 1659,
+        "kpts_b": 260,
+        "matches": 162,
+        "correct": 159,
+        "precision": 0.9815
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "E1b": {
+    "1_lecture_baseline": {
+      "scale_1.5x": {
+        "kpts_a": 1690,
+        "kpts_b": 960,
+        "matches": 34,
+        "correct": 7,
+        "precision": 0.2059
+      },
+      "scale_2.0x": {
+        "kpts_a": 1690,
+        "kpts_b": 566,
+        "matches": 20,
+        "correct": 1,
+        "precision": 0.05
+      },
+      "rot_15deg": {
+        "kpts_a": 1690,
+        "kpts_b": 1606,
+        "matches": 846,
+        "correct": 825,
+        "precision": 0.9752
+      },
+      "rot_30deg": {
+        "kpts_a": 1690,
+        "kpts_b": 1583,
+        "matches": 840,
+        "correct": 816,
+        "precision": 0.9714
+      },
+      "rot_90deg": {
+        "kpts_a": 1690,
+        "kpts_b": 1490,
+        "matches": 1286,
+        "correct": 1286,
+        "precision": 1.0
+      }
+    },
+    "2_+scale_adaptive": {
+      "scale_1.5x": {
+        "kpts_a": 1659,
+        "kpts_b": 934,
+        "matches": 610,
+        "correct": 600,
+        "precision": 0.9836
+      },
+      "scale_2.0x": {
+        "kpts_a": 1659,
+        "kpts_b": 550,
+        "matches": 361,
+        "correct": 355,
+        "precision": 0.9834
+      },
+      "rot_15deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1583,
+        "matches": 1046,
+        "correct": 1032,
+        "precision": 0.9866
+      },
+      "rot_30deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1567,
+        "matches": 1039,
+        "correct": 1024,
+        "precision": 0.9856
+      },
+      "rot_90deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1472,
+        "matches": 1322,
+        "correct": 1322,
+        "precision": 1.0
+      }
+    },
+    "3_+gaussian_win": {
+      "scale_1.5x": {
+        "kpts_a": 1659,
+        "kpts_b": 934,
+        "matches": 598,
+        "correct": 590,
+        "precision": 0.9866
+      },
+      "scale_2.0x": {
+        "kpts_a": 1659,
+        "kpts_b": 550,
+        "matches": 361,
+        "correct": 353,
+        "precision": 0.9778
+      },
+      "rot_15deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1583,
+        "matches": 1040,
+        "correct": 1024,
+        "precision": 0.9846
+      },
+      "rot_30deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1567,
+        "matches": 1035,
+        "correct": 1019,
+        "precision": 0.9845
+      },
+      "rot_90deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1472,
+        "matches": 1310,
+        "correct": 1310,
+        "precision": 1.0
+      }
+    },
+    "4_+clip_0.2": {
+      "scale_1.5x": {
+        "kpts_a": 1659,
+        "kpts_b": 934,
+        "matches": 596,
+        "correct": 588,
+        "precision": 0.9866
+      },
+      "scale_2.0x": {
+        "kpts_a": 1659,
+        "kpts_b": 550,
+        "matches": 352,
+        "correct": 348,
+        "precision": 0.9886
+      },
+      "rot_15deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1583,
+        "matches": 1038,
+        "correct": 1025,
+        "precision": 0.9875
+      },
+      "rot_30deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1567,
+        "matches": 1042,
+        "correct": 1027,
+        "precision": 0.9856
+      },
+      "rot_90deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1472,
+        "matches": 1312,
+        "correct": 1312,
+        "precision": 1.0
+      }
+    },
+    "5_+rootsift_full": {
+      "scale_1.5x": {
+        "kpts_a": 1659,
+        "kpts_b": 934,
+        "matches": 583,
+        "correct": 574,
+        "precision": 0.9846
+      },
+      "scale_2.0x": {
+        "kpts_a": 1659,
+        "kpts_b": 550,
+        "matches": 343,
+        "correct": 340,
+        "precision": 0.9913
+      },
+      "rot_15deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1583,
+        "matches": 1010,
+        "correct": 1003,
+        "precision": 0.9931
+      },
+      "rot_30deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1567,
+        "matches": 1006,
+        "correct": 997,
+        "precision": 0.9911
+      },
+      "rot_90deg": {
+        "kpts_a": 1659,
+        "kpts_b": 1472,
+        "matches": 1253,
+        "correct": 1253,
+        "precision": 1.0
+      }
+    }
+  }
+}

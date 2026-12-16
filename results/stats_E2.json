@@ -1,0 +1,96 @@
+{
+  "E2": {
+    "off": [
+      {
+        "pair": "0-1",
+        "num_matches": 821,
+        "num_inliers": 198,
+        "inlier_ratio": 0.2412,
+        "first_best_iter": 86
+      },
+      {
+        "pair": "1-2",
+        "num_matches": 1091,
+        "num_inliers": 345,
+        "inlier_ratio": 0.3162,
+        "first_best_iter": 433
+      },
+      {
+        "pair": "2-3",
+        "num_matches": 1122,
+        "num_inliers": 357,
+        "inlier_ratio": 0.3182,
+        "first_best_iter": 67
+      }
+    ],
+    "0.6": [
+      {
+        "pair": "0-1",
+        "num_matches": 282,
+        "num_inliers": 125,
+        "inlier_ratio": 0.4433,
+        "first_best_iter": 13
+      },
+      {
+        "pair": "1-2",
+        "num_matches": 441,
+        "num_inliers": 238,
+        "inlier_ratio": 0.5397,
+        "first_best_iter": 12
+      },
+      {
+        "pair": "2-3",
+        "num_matches": 432,
+        "num_inliers": 238,
+        "inlier_ratio": 0.5509,
+        "first_best_iter": 58
+      }
+    ],
+    "0.75": [
+      {
+        "pair": "0-1",
+        "num_matches": 420,
+        "num_inliers": 155,
+        "inlier_ratio": 0.369,
+        "first_best_iter": 267
+      },
+      {
+        "pair": "1-2",
+        "num_matches": 638,
+        "num_inliers": 282,
+        "inlier_ratio": 0.442,
+        "first_best_iter": 23
+      },
+      {
+        "pair": "2-3",
+        "num_matches": 638,
+        "num_inliers": 328,
+        "inlier_ratio": 0.5141,
+        "first_best_iter": 450
+      }
+    ],
+    "0.9": [
+      {
+        "pair": "0-1",
+        "num_matches": 629,
+        "num_inliers": 181,
+        "inlier_ratio": 0.2878,
+        "first_best_iter": 172
+      },
+      {
+        "pair": "1-2",
+        "num_matches": 869,
+        "num_inliers": 297,
+        "inlier_ratio": 0.3418,
+        "first_best_iter": 231
+      },
+      {
+        "pair": "2-3",
+        "num_matches": 867,
+        "num_inliers": 371,
+        "inlier_ratio": 0.4279,
+        "first_best_iter": 16
+      }
+    ]
+  }
+}
